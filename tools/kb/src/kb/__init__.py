@@ -1,4 +1,4 @@
-"""Local semantic search over the Claude-KB Obsidian folder.
+"""Local semantic search over the Project-KB Obsidian folder.
 
 fastembed (ONNX, CPU) embeddings + SQLite storage + numpy cosine search. Notes are chunked by heading.
 Indexing is incremental: only notes whose content hash changed are re-embedded; deleted notes are dropped.
@@ -26,7 +26,7 @@ _TITLE = re.compile(r"^title:\s*(.+)$", re.M)
 
 def load_config(path: Path = HOME / "kb.toml") -> tuple[Path, Path, str]:
     cfg = tomllib.loads(path.read_text(encoding="utf-8"))
-    kb_dir = Path(cfg["vault"]).expanduser() / cfg.get("kb_folder", "Claude-KB")
+    kb_dir = Path(cfg["vault"]).expanduser() / cfg.get("kb_folder", "Project-KB")
     if not kb_dir.is_dir():
         sys.exit(f"KB folder not found: {kb_dir} (check {path})")
     db_path = HOME / cfg.get("index_dir", ".index") / "kb.sqlite"
@@ -137,7 +137,7 @@ def search(con: sqlite3.Connection, embed, query: str, k: int = 5) -> list[tuple
 
 def main(argv: list[str] | None = None) -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    ap = argparse.ArgumentParser(prog="kb", description="Semantic search over Claude-KB")
+    ap = argparse.ArgumentParser(prog="kb", description="Semantic search over Project-KB")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("index", help="incremental re-index")
     s = sub.add_parser("search", help="re-index changed notes, then search")

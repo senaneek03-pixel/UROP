@@ -38,7 +38,7 @@ suites afterwards.
 | O2 | Med | `--forwarded-allow-ips "*"` | Set to the real proxy at deployment |
 | O3, O4 | Med | No JWT key rotation; refresh tokens slide forever | `kid` + previous keys; product decision on max session age |
 | npm | High (dev only) | picomatch advisory, no patched version yet | Re-audit when one ships |
-| Others | Low | Plain-text outbox, full env inherited by Unity, pre-auth buffer cap, global simulation ids, no uv lockfile, key-file permissions, lockout can be abused to lock a user out | See CONTEXT.md |
+| Others | Low | Plain-text outbox, full env inherited by Unity, pre-auth buffer cap, global simulation ids, no uv lockfile, key-file permissions, lockout can be abused to lock a user out | Tracked in the project notes |
 
 ## Verification (lead re-run)
 

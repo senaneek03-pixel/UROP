@@ -1,7 +1,7 @@
 [project]
 name = "kb"
 version = "0.1.0"
-description = "Local semantic search over the Claude-KB Obsidian folder (fastembed + SQLite)"
+description = "Local semantic search over the Project-KB Obsidian folder (fastembed + SQLite)"
 requires-python = ">=3.11,<3.14"
 dependencies = [
     "fastembed>=0.5",

@@ -104,7 +104,6 @@ only need the installer and an account.
 | [`surgical-dst-landscape.md`](docs/research/surgical-dst-landscape.md) | Survey of surgical digital twins across domains |
 | [`cross-domain-architecture.md`](docs/research/cross-domain-architecture.md) | Domain-agnostic DST architecture (our synthesis) |
 | [`plan-multi-domain-dst.md`](docs/research/plan-multi-domain-dst.md) | Multi-domain DST in Unity, dental first |
-| [`claude-main-unity-ar-build-plan.md`](docs/research/claude-main-unity-ar-build-plan.md) | Build plan for the Unity AR root canal prototype |
 | [`step2-prototype-review-checklist.md`](docs/research/step2-prototype-review-checklist.md) | Review checklist for the root canal prototype |
 | [`realism-and-academic-rigour-methods.md`](docs/research/realism-and-academic-rigour-methods.md) | Realism, validity frameworks, licensed assets, regulatory framing |
 | [`dst-platform-architecture.md`](docs/dst-platform-architecture.md) | Unity module layout and the path to AR |

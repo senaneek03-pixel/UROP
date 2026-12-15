@@ -39,7 +39,7 @@ def test_chunk_by_heading_with_title_prefix():
 
 
 def test_incremental_index_detects_change_and_deletion(tmp_path: Path):
-    vault = tmp_path / "Claude-KB"
+    vault = tmp_path / "Project-KB"
     (vault / "sub").mkdir(parents=True)
     (vault / "a.md").write_text(NOTE, encoding="utf-8")
     (vault / "sub" / "b.md").write_text("# B\nbody", encoding="utf-8")
@@ -64,7 +64,7 @@ def test_incremental_index_detects_change_and_deletion(tmp_path: Path):
 def test_real_model_ranks_relevant_note_first(tmp_path: Path):
     if not (kb.HOME / ".index" / "models").exists():
         pytest.skip("embedding model not downloaded yet (run `uv run kb index` once)")
-    vault = tmp_path / "Claude-KB"
+    vault = tmp_path / "Project-KB"
     vault.mkdir()
     (vault / "ipc.md").write_text(NOTE, encoding="utf-8")
     (vault / "fonts.md").write_text("# Fonts\nInter and JetBrains Mono, OFL licence.", encoding="utf-8")

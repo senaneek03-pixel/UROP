@@ -106,7 +106,7 @@ Existing authoring conventions are in [doc 07](../app/07-blender-to-runtime-pipe
 - **[Proposal]** Keep the **unsmoothed, un-decimated** surface as the measurement reference. After smoothing and decimation, report the maximum and mean surface distance between the cleaned mesh and the segmentation, and store it with the asset. Do not invent an acceptance threshold; set it with the clinician (canal diameters and wall thickness are the sensitive features).
 - **[Proposal]** Smoothing and decimation shrink thin structures such as apical canals and pulp horns. Compare canal diameter before and after on a few slices and record it.
 - **[Gap]** I did not source Blender's retopology (Remesh/QuadriFlow) or UV documentation in this pass. Use the Blender manual for the installed 5.2 LTS when writing the pipeline.
-- **[Gap]** Blender's licence terms on output ownership were not retrieved (page returned 403). Blender is a GPL dev tool and is never bundled (CONTEXT.md); check the Blender FAQ before stating anything about asset ownership.
+- **[Gap]** Blender's licence terms on output ownership were not retrieved (page returned 403). Blender is a GPL dev tool and is never bundled (project notes); check the Blender FAQ before stating anything about asset ownership.
 - **[Proposal]** Scale check at every handoff: Slicer (mm) -> Blender (metres per doc 07) -> glTF -> Unity (1 unit = 1 m). Put a 10 mm calibration cube in a test package and measure it in Unity.
 
 ### 2.5 Materials and lighting (PBR tissue references)
@@ -145,7 +145,7 @@ Existing authoring conventions are in [doc 07](../app/07-blender-to-runtime-pipe
 **[Sourced]** all rows: [glTFast features page, version 6.8](https://docs.unity3d.com/Packages/com.unity.cloud.gltfast@6.8/manual/features.html). Support tables differ between glTFast versions; re-check the version installed. This answers open question 3 of doc 07 for the "supported" half: Draco, KTX2 and meshopt are all importable, each through a separate package. **[Gap]** whether the three packages build and run for the Windows desktop player under Unity 6000.6 was not tested (and Unity is not licensed on this machine yet).
 
 - **[Proposal]** First choice for compression: KTX2 textures + meshopt, because decode is fast and both are import-only paths glTFast supports; add Draco only if download size demands it. Profile load time on the target device. For a small anatomy package, uncompressed `.glb` may be enough.
-- **[Sourced]** Package security note in CONTEXT.md: external glTF URIs are open item S4-11; compression add-ons add native decoders to the attack surface **[Proposal: include in the security review]**.
+- **[Sourced]** Package security note in the project notes: external glTF URIs are open item S4-11; compression add-ons add native decoders to the attack surface **[Proposal: include in the security review]**.
 
 ### 2.8 Showing the data the clinician uses
 
@@ -239,7 +239,7 @@ Context: Unity physics is not a tissue model (doc 02). Dental v1 mostly needs ri
 
 - **[Sourced]** Face/content/construct is the older "types of validity" vocabulary. Modern educational-assessment practice treats validation as building an argument. Messick's framework lists five sources of evidence: content, response process, internal structure, relationships with other variables, consequences. Kane's framework follows the inferences from a score to a decision: scoring, generalisation, extrapolation, implications/decision. Cook and Hatala's primer applies both to simulation and notes that simulation assessments are surrogates for real outcomes, so extrapolation to real practice must be argued, and that the evidence needed depends on the stakes of the decision ([Cook and Hatala 2016, Advances in Simulation](https://advancesinsimulation.biomedcentral.com/articles/10.1186/s41077-016-0033-y), search summary; [PMC5806296](https://pmc.ncbi.nlm.nih.gov/articles/PMC5806296)).
 - **[Sourced]** A 2013 systematic review of simulation-based assessment found serious and frequent shortcomings in the validity evidence and in the studies collecting it ([Cook et al. 2013](https://pubmed.ncbi.nlm.nih.gov/23636643/), search summary).
-- **[Proposal]** Map SurgiFlow metrics to the Kane chain: scoring (how a metric is computed from the log; reproducible), generalisation (how many sessions/tasks are needed for a stable result), extrapolation (does the metric correlate with a real-world measure, e.g. phantom performance), implications (what a trainer does with it). Because the project forbids competence scores (CONTEXT.md), the last step is feedback and not pass/fail.
+- **[Proposal]** Map SurgiFlow metrics to the Kane chain: scoring (how a metric is computed from the log; reproducible), generalisation (how many sessions/tasks are needed for a stable result), extrapolation (does the metric correlate with a real-world measure, e.g. phantom performance), implications (what a trainer does with it). Because the project forbids competence scores (project notes), the last step is feedback and not pass/fail.
 - **[Proposal]** Keep a validity-evidence ledger (`docs/research/validity-evidence.md`, not created here) with one row per evidence type and status.
 
 **Programme and accreditation standards (new)**
@@ -311,13 +311,13 @@ Question from the project owner: if the research is complete enough to build a m
 
 | # | Requirement | Status | Evidence checked |
 |---|---|---|---|
-| 1 | **Procedure spec from a clinician** (doc 10 template filled for one segment) | **NOT MET** | Template exists in `docs/app/10-simulation-realism-starting-guide.md` section 4; no filled spec exists; CONTEXT.md says the user's procedure specs have not been provided |
+| 1 | **Procedure spec from a clinician** (doc 10 template filled for one segment) | **NOT MET** | Template exists in `docs/app/10-simulation-realism-starting-guide.md` section 4; no filled spec exists; the project notes say the user's procedure specs have not been provided |
 | 2 | **Named clinical reviewer** | **NOT MET** | No reviewer in `docs/review-queue.md` (search for reviewer/status found none); no `reviewedBy` in any package; this file's open questions still ask who it is |
 | 3 | **Licensed anatomy source identified** (one scan, licence read, redistribution decided) | **NOT MET** | Candidates and licences are tabulated in 2.2 but none is selected, licence-verified on the download page, or approved for redistribution; no model files exist in `unity/.../Assets` |
 | 4 | **Tissue parameters with cited sources** | **NOT MET** | Doc 02 uses placeholder `UNVERIFIED` parameters; revision 1 notes `ToothSpec.Library` values marked "secondary"/"search summary"; no soft-tissue parameter source collected (3.5 gap) |
 | 5 | **Validation study design** | **NOT MET** | Only proposals (section 4); no protocol, sample size, outcome definitions, ethics route or analysis plan |
 | 6 | **Regulatory classification decided** | **NOT MET** | Analysis in 5.1 gives a likely answer for a training-only product, but no decision is recorded, no intended-purpose statement is written, EU position is unconfirmed, and nobody qualified has reviewed it |
-| 7 | **Target hardware chosen** | **NOT MET** | Doc 10 open question 2 unanswered; headset/phone undecided (section 9); Unity licence not activated, so no build or profile on any device is possible; Unity tier (Personal vs Industry) undecided (CONTEXT.md pending 2) |
+| 7 | **Target hardware chosen** | **NOT MET** | Doc 10 open question 2 unanswered; headset/phone undecided (section 9); Unity licence not activated, so no build or profile on any device is possible; Unity tier (Personal vs Industry) undecided (project notes, pending item 2) |
 | 8 | **Solver chosen** | **NOT MET** | Doc 02 spike (SOFA vs iMSTK vs XPBD vs FEBio reference) not run; no ADR |
 
 Supplementary checks (not part of the eight, for honesty about what does exist):
@@ -325,8 +325,8 @@ Supplementary checks (not part of the eight, for honesty about what does exist):
 | # | Item | Status | Evidence |
 |---|---|---|---|
 | 9 | Provenance and review-status mechanism designed | **MET (design only)** | Doc 07 manifest `source`, `validation.status`, `source_ref`; no real asset has used it |
-| 10 | Blender available as a dev tool | **MET** | CONTEXT.md: Blender 5.2.3 LTS installed at `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe` (verified 2026-11-18) |
-| 11 | Unity Editor usable | **NOT MET** | CONTEXT.md: licence not activated, batchmode fails. Unity pages state Personal is for under USD 200,000 revenue/funding and Unity Industry over USD 1,000,000 ([Unity licence compliance](https://unity.com/pages/license-compliance), [support article](https://support.unity.com/hc/en-us/articles/28114350573460), search summaries); whether a university medical-training product counts as Industry is unanswered **[Gap]** |
+| 10 | Blender available as a dev tool | **MET** | Project notes: Blender 5.2.3 LTS installed at `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe` (verified 2026-11-18) |
+| 11 | Unity Editor usable | **NOT MET** | Project notes: licence not activated, batchmode fails. Unity pages state Personal is for under USD 200,000 revenue/funding and Unity Industry over USD 1,000,000 ([Unity licence compliance](https://unity.com/pages/license-compliance), [support article](https://support.unity.com/hc/en-us/articles/28114350573460), search summaries); whether a university medical-training product counts as Industry is unanswered **[Gap]** |
 | 12 | LGPL / third-party licence legal check (SOFA etc.) | **NOT MET** | Doc 02 "VERIFY WITH LEGAL" open |
 
 **Overall verdict: NOT MET (0 of 8 core items).** A medical-grade simulation cannot be specified on paper yet, because the three inputs that only the user and a clinician can supply (procedure spec, reviewer, hardware choice) are absent, and the technical choices that depend on them (anatomy source, tissue parameters, solver) cannot be made responsibly without them. The research side is now in better shape: licences, tools, formats, budgets, validity frameworks and the regulatory question are mapped, so the blocking items are decisions and people, not literature. Note also that "medical grade" is a claim the project should not make until items 1-8 are met and a clinician has reviewed specific content (5, doc 07 status flow).
@@ -448,4 +448,4 @@ Revision 2 sources, validity and regulation:
 - [FDA human factors premarket information](https://www.fda.gov/medical-devices/human-factors-and-medical-devices/premarket-information-device-design-and-documentation-processes); [FDA human factors guidance 2016](https://www.fda.gov/downloads/medicaldevices/deviceregulationandguidance/guidancedocuments/UCM259760.pdf)
 - [Unity licence compliance](https://unity.com/pages/license-compliance); [Unity support: Personal threshold](https://support.unity.com/hc/en-us/articles/28114350573460)
 
-Repo documents consulted: `docs/app/10-simulation-realism-starting-guide.md`, `docs/app/02-biomechanics-evaluation.md`, `docs/app/07-blender-to-runtime-pipeline.md`, `CONTEXT.md`, `docs/review-queue.md` (reviewer search only).
+Repo documents consulted: `docs/app/10-simulation-realism-starting-guide.md`, `docs/app/02-biomechanics-evaluation.md`, `docs/app/07-blender-to-runtime-pipeline.md`, the project notes, `docs/review-queue.md` (reviewer search only).
